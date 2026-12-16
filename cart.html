@@ -6,28 +6,30 @@
   <title>CloudTech Store | سلة المشتريات</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --bg: #070b14; --card: rgba(30, 41, 59, 0.65); --border: rgba(148, 163, 184, 0.14); --accent: #10b981; --danger: #ef4444; --text: #f8fafc; --muted: #94a3b8; }
+    :root { --bg: #f8fafc; --white: #ffffff; --border: #e2e8f0; --blue: #2563eb; --blue-dark: #1d4ed8; --danger: #dc2626; --text: #0f172a; --muted: #64748b; }
     * { box-sizing: border-box; font-family: 'Cairo', 'Segoe UI', sans-serif; margin: 0; padding: 0; }
-    body { background: radial-gradient(circle at top left, #0f292e 0%, var(--bg) 45%); color: var(--text); min-height: 100vh; }
-    nav { background: rgba(7, 11, 20, 0.85); backdrop-filter: blur(12px); padding: 1rem 6%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
-    .logo { font-size: 1.5rem; font-weight: 800; background: linear-gradient(135deg, #34d399, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
-    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
-    .nav-links a:hover, .nav-links a.active { color: #34d399; }
-    .container { max-width: 1150px; margin: 3rem auto; padding: 0 6%; display: grid; grid-template-columns: 1.8fr 1.1fr; gap: 2rem; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+    nav { background: var(--white); padding: 0.9rem 6%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03); }
+    .logo { font-size: 1.45rem; font-weight: 800; color: var(--blue); text-decoration: none; }
+    .nav-links { display: flex; gap: 1.6rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 700; }
+    .nav-links a:hover, .nav-links a.active { color: var(--blue); }
+    .container { max-width: 1150px; margin: 2.5rem auto; padding: 0 6%; display: grid; grid-template-columns: 1.8fr 1.1fr; gap: 2rem; }
     @media (max-width: 820px) { .container { grid-template-columns: 1fr; } }
-    .box { background: var(--card); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 20px; padding: 1.8rem; }
-    h2 { margin-bottom: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.8rem; font-size: 1.3rem; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem; margin-bottom: 0.8rem; background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border); border-radius: 14px; }
-    .qty-controls { display: flex; align-items: center; gap: 0.7rem; }
-    .qty-btn { background: #1e293b; color: #fff; border: 1px solid var(--border); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-weight: 800; }
-    .qty-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .del-btn { background: rgba(239, 68, 68, 0.14); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); padding: 0.35rem 0.8rem; border-radius: 8px; cursor: pointer; font-weight: 700; }
-    .summary-row { display: flex; justify-content: space-between; margin: 0.9rem 0; color: var(--muted); }
-    .total-row { display: flex; justify-content: space-between; margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--border); font-size: 1.4rem; font-weight: 800; color: #34d399; }
+    .box { background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 1.6rem; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03); }
+    h2 { margin-bottom: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.7rem; font-size: 1.25rem; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem; margin-bottom: 0.8rem; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; }
+    .qty-controls { display: flex; align-items: center; gap: 0.65rem; }
+    .qty-btn { background: var(--white); color: var(--text); border: 1px solid var(--border); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-weight: 800; }
+    .qty-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .del-btn { background: #fee2e2; color: var(--danger); border: none; padding: 0.35rem 0.75rem; border-radius: 8px; cursor: pointer; font-weight: 700; }
+    .summary-row { display: flex; justify-content: space-between; margin: 0.85rem 0; color: var(--muted); font-weight: 600; }
+    .total-row { display: flex; justify-content: space-between; margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--border); font-size: 1.35rem; font-weight: 800; color: var(--blue); }
     .promo { display: flex; gap: 0.5rem; margin-top: 1rem; }
-    .promo input { flex: 1; padding: 0.65rem 0.9rem; border-radius: 10px; border: 1px solid var(--border); background: #0f172a; color: #fff; outline: none; }
-    .btn-primary { width: 100%; background: linear-gradient(135deg, #10b981, #059669); color: #020617; border: none; padding: 0.95rem; border-radius: 12px; font-weight: 800; font-size: 1.05rem; cursor: pointer; margin-top: 1.3rem; }
+    .promo input { flex: 1; padding: 0.6rem 0.9rem; border-radius: 10px; border: 1px solid var(--border); background: #f8fafc; color: var(--text); outline: none; }
+    .promo input:focus { border-color: var(--blue); }
+    .btn-primary { width: 100%; background: var(--blue); color: var(--white); border: none; padding: 0.9rem; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; margin-top: 1.2rem; }
+    .btn-primary:hover { background: var(--blue-dark); }
     .empty { text-align: center; padding: 3rem 1rem; color: var(--muted); }
   </style>
 </head>
@@ -43,21 +45,21 @@
 
   <div class="container">
     <div class="box">
-      <h2>🛒 المنتجات المختارة في السلة</h2>
+      <h2>🛒 المنتجات المختارة</h2>
       <div id="cart-items"></div>
     </div>
 
     <div class="box">
-      <h2>🧾 ملخص الفاتورة</h2>
+      <h2>🧾 ملخص الطلب</h2>
       <div class="summary-row"><span>المجموع الفرعي:</span><span id="subtotal">$0</span></div>
-      <div class="summary-row"><span>التوصيل السريع:</span><span style="color:#34d399;">مجاني</span></div>
-      <div class="summary-row"><span>قيمة الخصم:</span><span id="discount">$0</span></div>
+      <div class="summary-row"><span>التوصيل:</span><span style="color:#16a34a;">مجاني</span></div>
+      <div class="summary-row"><span>الخصم:</span><span id="discount">$0</span></div>
       <div class="promo">
-        <input type="text" id="promo-code" placeholder="أدخل كود: CLOUD10">
-        <button class="qty-btn" style="width:auto; padding:0 16px;" onclick="applyPromo()">تطبيق</button>
+        <input type="text" id="promo-code" placeholder="كود الخصم: CLOUD10">
+        <button class="qty-btn" style="width:auto; padding:0 14px;" onclick="applyPromo()">تطبيق</button>
       </div>
       <div class="total-row"><span>الإجمالي النهائي:</span><span id="total">$0</span></div>
-      <button class="btn-primary" onclick="checkout()">إتمام الطلب والدفع الآمن ←</button>
+      <button class="btn-primary" onclick="checkout()">إتمام الشراء</button>
     </div>
   </div>
 
@@ -67,7 +69,7 @@
       const cart = JSON.parse(localStorage.getItem('cloudtech_cart') || '[]');
       const container = document.getElementById('cart-items');
       if (cart.length === 0) {
-        container.innerHTML = '<div class="empty">سلة المشتريات فارغة حالياً.<br><br><a href="products.html" style="color:#34d399; font-weight:700;">← العودة لتصفح المنتجات</a></div>';
+        container.innerHTML = '<div class="empty">السلة فارغة حالياً.<br><br><a href="products.html" style="color:#2563eb; font-weight:700;">← العودة للمنتجات</a></div>';
         updateTotals(0);
         return;
       }
@@ -78,8 +80,8 @@
         container.innerHTML += `
           <div class="cart-item">
             <div>
-              <strong style="font-size:1.05rem;">${item.name}</strong>
-              <div style="color:#34d399; font-size:0.9rem; font-weight:700;">$${item.price} × ${item.qty} = $${item.price * item.qty}</div>
+              <strong>${item.name}</strong>
+              <div style="color:#2563eb; font-size:0.9rem; font-weight:700;">$${item.price} × ${item.qty} = $${item.price * item.qty}</div>
             </div>
             <div class="qty-controls">
               <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
@@ -116,8 +118,8 @@
 
     function applyPromo() {
       const code = document.getElementById('promo-code').value.trim().toUpperCase();
-      if (code === 'CLOUD10') { discountRate = 0.10; renderCart(); alert('🎉 تم تطبيق خصم 10% بنجاح!'); }
-      else alert('كود غير صحيح. جرب الكود: CLOUD10');
+      if (code === 'CLOUD10') { discountRate = 0.10; renderCart(); alert('تم تفعيل خصم 10% بنجاح!'); }
+      else alert('كود غير صحيح. جرب: CLOUD10');
     }
 
     function checkout() {
@@ -126,7 +128,7 @@
       localStorage.removeItem('cloudtech_cart');
       discountRate = 0;
       renderCart();
-      alert('✅ تم تأكيد طلبك بنجاح! شكراً لتسوقك من CloudTech Store.');
+      alert('تم تأكيد طلبك بنجاح! شكراً لتسوقك من CloudTech Store.');
     }
     renderCart();
   </script>
