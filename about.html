@@ -2,10 +2,59 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <title>متجر كلاود تك - من نحن</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudTech Store | عن المتجر</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #10b981; --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); line-height: 1.7; }
+    nav { background: #020617; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+    .logo { font-size: 1.4rem; font-weight: bold; color: var(--accent); text-decoration: none; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { color: var(--text); text-decoration: none; font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .hero { max-width: 900px; margin: 3rem auto 2rem; padding: 0 5%; text-align: center; }
+    .hero h1 { font-size: 2.3rem; color: var(--accent); margin-bottom: 1rem; }
+    .hero p { color: var(--muted); font-size: 1.1rem; }
+    .features { max-width: 1100px; margin: 2rem auto; padding: 0 5%; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .feat-card { background: var(--card); border: 1px solid #334155; border-radius: 14px; padding: 1.6rem; }
+    .feat-card h3 { color: var(--accent); margin-bottom: 0.6rem; }
+    .feat-card p { color: var(--muted); font-size: 0.95rem; }
+    footer { text-align: center; padding: 2rem; margin-top: 3rem; border-top: 1px solid #334155; color: var(--muted); font-size: 0.9rem; }
+  </style>
 </head>
 <body>
-  <h1>مرحباً بكم في متجر كلاود تك (CloudTech Store)</h1>
-  <p>وجهتكم الأولى لأحدث الأجهزة التقنية وملحقات الحوسبة بضمان معتمد.</p>
+  <nav>
+    <a href="products.html" class="logo">⚡ CloudTech Store</a>
+    <ul class="nav-links">
+      <li><a href="products.html">المنتجات</a></li>
+      <li><a href="cart.html">سلة المشتريات</a></li>
+      <li><a href="about.html" class="active">عن المتجر</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h1>عن متجر كلاود تك (CloudTech Store)</h1>
+    <p>منصة متخصصة في توفير أحدث الحواسيب الاحترافية ومعدات التطوير والحوسبة السحابية، تم بناؤها وإدارتها بالكامل باستخدام Git و GitHub.</p>
+  </section>
+
+  <section class="features">
+    <div class="feat-card">
+      <h3>🛡️ ضمان معتمد 100%</h3>
+      <p>جميع الأجهزة والقطع أصلية ومشمولة بضمان الوكيل لمدة عامين كاملين ضد العيوب المصنعية.</p>
+    </div>
+    <div class="feat-card">
+      <h3>🚀 شحن سريع وآمن</h3>
+      <p>توصيل مؤمّن لجميع الطلبات مع إمكانية تتبع الشحنة لحظة بلحظة وحتى باب منزلك.</p>
+    </div>
+    <div class="feat-card">
+      <h3>💻 دعم فني للمطورين</h3>
+      <p>فريقنا الهندسي يساعدك في اختيار المواصفات المثالية لبيئات البرمجة، الذكاء الاصطناعي، والألعاب.</p>
+    </div>
+  </section>
+
+  <footer>
+    مشروع عملي لمقرر الحوسبة السحابية (Cloud Computing) | إدارة الإصدارات عبر Git & GitHub
+  </footer>
 </body>
 </html>
