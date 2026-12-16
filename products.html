@@ -3,31 +3,239 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CloudTech Store | المنتجات</title>
+  <title>CloudTech Store | متجر التقنية السحابية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --accent: #10b981; --accent-hover: #059669; --text: #f8fafc; --muted: #94a3b8; }
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
-    nav { background: #020617; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; position: sticky; top: 0; z-index: 100; }
-    .logo { font-size: 1.4rem; font-weight: bold; color: var(--accent); text-decoration: none; }
-    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
-    .nav-links a { color: var(--text); text-decoration: none; font-weight: 500; transition: 0.2s; }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-    .badge { background: var(--accent); color: #020617; padding: 2px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: bold; margin-right: 4px; }
-    header { text-align: center; padding: 3rem 1rem 1.5rem; }
-    header h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
-    header p { color: var(--muted); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; padding: 2rem 5%; max-width: 1300px; margin: auto; }
-    .card { background: var(--card); border: 1px solid #334155; border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.25s, border-color 0.25s; }
-    .card:hover { transform: translateY(-5px); border-color: var(--accent); }
-    .tag { display: inline-block; background: rgba(16, 185, 129, 0.15); color: var(--accent); padding: 0.2rem 0.7rem; border-radius: 6px; font-size: 0.8rem; margin-bottom: 0.8rem; width: fit-content; }
-    .card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
-    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.2rem; }
-    .footer-card { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #334155; padding-top: 1rem; }
-    .price { font-size: 1.25rem; font-weight: bold; color: var(--accent); }
-    button { background: var(--accent); color: #020617; border: none; padding: 0.6rem 1.1rem; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
-    button:hover { background: var(--accent-hover); color: #fff; }
-    #toast { position: fixed; bottom: 20px; left: 20px; background: var(--accent); color: #020617; padding: 0.8rem 1.4rem; border-radius: 8px; font-weight: bold; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --card: rgba(30, 41, 59, 0.65);
+      --border: rgba(148, 163, 184, 0.14);
+      --accent: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.25);
+      --secondary: #3b82f6;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; font-family: 'Cairo', 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #0f292e 0%, var(--bg) 45%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    /* Navbar */
+    nav {
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 1rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #34d399, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; transition: 0.25s; font-size: 1rem; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .cart-pill {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      color: #34d399 !important;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .badge {
+      background: var(--accent);
+      color: #020617;
+      padding: 0 7px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1280px;
+      margin: 2rem auto 1rem;
+      padding: 2.8rem 5%;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(59, 130, 246, 0.08));
+      border: 1px solid var(--border);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      padding: 0.3rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .hero h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 0.6rem; letter-spacing: -0.5px; }
+    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 650px; margin: 0 auto 1.8rem; }
+
+    /* Controls (Search & Filter) */
+    .controls {
+      max-width: 1280px;
+      margin: 1.5rem auto;
+      padding: 0 6%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .filters { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .filter-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent);
+      color: #020617;
+      border-color: var(--accent);
+    }
+    .search-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1.1rem;
+      border-radius: 12px;
+      color: var(--text);
+      width: 260px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--accent); }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.8rem;
+      padding: 1rem 6% 4rem;
+      max-width: 1280px;
+      margin: auto;
+    }
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(16, 185, 129, 0.5);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 0 25px var(--accent-glow);
+    }
+    .visual-box {
+      height: 175px;
+      background: radial-gradient(circle at center, rgba(59, 130, 246, 0.15), rgba(15, 23, 42, 0.9));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+    .discount-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 8px;
+    }
+    .cat-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      color: #34d399;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 8px;
+    }
+    .card-body { padding: 1.4rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .rating { color: #fbbf24; font-size: 0.85rem; margin-bottom: 0.4rem; font-weight: 700; }
+    .card h3 { font-size: 1.18rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.3rem; }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .price-wrap { display: flex; flex-direction: column; }
+    .old-price { color: var(--muted); text-decoration: line-through; font-size: 0.82rem; }
+    .price { font-size: 1.4rem; font-weight: 800; color: #34d399; }
+    .add-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #020617;
+      border: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: 0.25s;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .add-btn:hover { transform: scale(1.04); box-shadow: 0 0 20px var(--accent-glow); }
+
+    #toast {
+      position: fixed;
+      bottom: 25px;
+      left: 25px;
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 0.9rem 1.4rem;
+      border-radius: 14px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+      z-index: 999;
+    }
   </style>
 </head>
 <body>
@@ -35,43 +243,99 @@
     <a href="products.html" class="logo">⚡ CloudTech Store</a>
     <ul class="nav-links">
       <li><a href="products.html" class="active">المنتجات</a></li>
-      <li><a href="cart.html">سلة المشتريات <span id="cart-count" class="badge">0</span></a></li>
+      <li><a href="cart.html" class="cart-pill">🛒 السلة <span id="cart-count" class="badge">0</span></a></li>
       <li><a href="about.html">عن المتجر</a></li>
     </ul>
   </nav>
 
-  <header>
-    <h1>أحدث الأجهزة والعتاد التقني</h1>
-    <p>اختر من بين 5 منتجات مختارة بعناية للمطورين وصنّاع المحتوى</p>
-  </header>
+  <div style="padding: 0 6%;">
+    <section class="hero">
+      <span class="hero-tag">✨ الإصدار الاحترافي v2.0 | عروض الحوسبة السحابية</span>
+      <h1>عتاد تقني فائق الأداء للمطورين والمحترفين</h1>
+      <p>تشكيلة مختارة من أقوى الحواسيب، وحدات التخزين السريعة، والملحقات الهندسية بضمان معتمد وشحن فوري.</p>
+    </section>
+  </div>
+
+  <div class="controls">
+    <div class="filters" id="filter-buttons">
+      <button class="filter-btn active" onclick="filterProducts('الكل', this)">الكل (5)</button>
+      <button class="filter-btn" onclick="filterProducts('حواسيب', this)">حواسيب</button>
+      <button class="filter-btn" onclick="filterProducts('تخزين', this)">تخزين</button>
+      <button class="filter-btn" onclick="filterProducts('ملحقات', this)">ملحقات</button>
+      <button class="filter-btn" onclick="filterProducts('شاشات', this)">شاشات</button>
+      <button class="filter-btn" onclick="filterProducts('صوتيات', this)">صوتيات</button>
+    </div>
+    <input type="text" class="search-box" id="search-input" placeholder="🔍 ابحث عن منتج..." oninput="searchProducts()">
+  </div>
 
   <section class="grid" id="product-list"></section>
-  <div id="toast">تمت إضافة المنتج إلى السلة بنجاح!</div>
+
+  <div id="toast">✅ تمت إضافة المنتج إلى سلة المشتريات!</div>
 
   <script>
+    const svgs = {
+      laptop: `<svg width="110" height="80" viewBox="0 0 120 90" fill="none"><rect x="18" y="12" width="84" height="52" rx="6" fill="#1e293b" stroke="#34d399" stroke-width="3"/><rect x="24" y="18" width="72" height="40" rx="2" fill="#0f172a"/><path d="M36 46L50 32L62 42L82 24" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/><path d="M8 66H112L106 74H14L8 66Z" fill="#334155"/></svg>`,
+      ssd: `<svg width="110" height="80" viewBox="0 0 120 90" fill="none"><rect x="22" y="25" width="76" height="40" rx="6" fill="#1e293b" stroke="#3b82f6" stroke-width="3"/><rect x="32" y="34" width="22" height="22" rx="3" fill="#34d399" fill-opacity="0.2" stroke="#34d399" stroke-width="2"/><line x1="62" y1="38" x2="88" y2="38" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><line x1="62" y1="48" x2="80" y2="48" stroke="#34d399" stroke-width="3" stroke-linecap="round"/></svg>`,
+      keyboard: `<svg width="110" height="80" viewBox="0 0 120 90" fill="none"><rect x="14" y="24" width="92" height="42" rx="7" fill="#1e293b" stroke="#34d399" stroke-width="3"/><rect x="22" y="32" width="10" height="8" rx="2" fill="#3b82f6"/><rect x="36" y="32" width="10" height="8" rx="2" fill="#475569"/><rect x="50" y="32" width="10" height="8" rx="2" fill="#475569"/><rect x="64" y="32" width="10" height="8" rx="2" fill="#475569"/><rect x="78" y="32" width="20" height="8" rx="2" fill="#34d399"/><rect x="34" y="48" width="52" height="8" rx="2" fill="#64748b"/></svg>`,
+      monitor: `<svg width="110" height="80" viewBox="0 0 120 90" fill="none"><rect x="18" y="12" width="84" height="50" rx="6" fill="#1e293b" stroke="#3b82f6" stroke-width="3"/><circle cx="60" cy="37" r="12" stroke="#34d399" stroke-width="3"/><path d="M52 62L48 74H72L68 62" fill="#334155"/><rect x="40" y="73" width="40" height="4" rx="2" fill="#34d399"/></svg>`,
+      headset: `<svg width="110" height="80" viewBox="0 0 120 90" fill="none"><path d="M32 48V42C32 26.536 44.536 14 60 14C75.464 14 88 26.536 88 42V48" stroke="#34d399" stroke-width="4" stroke-linecap="round"/><rect x="24" y="44" width="14" height="26" rx="7" fill="#1e293b" stroke="#3b82f6" stroke-width="3"/><rect x="82" y="44" width="14" height="26" rx="7" fill="#1e293b" stroke="#3b82f6" stroke-width="3"/></svg>`
+    };
+
     const products = [
-      { id: 1, category: "حواسيب محمولة", name: "لابتوب ASUS ROG Strix G16", desc: "معالج Core i7 الجيل الرابع عشر، كرت RTX 5060، شاشة 165Hz.", price: 1450 },
-      { id: 2, category: "وحدات تخزين", name: "قرص تخزين Samsung 990 PRO 2TB", desc: "سرعة قراءة تصل إلى 7450MB/s بواجهة NVMe PCIe 4.0.", price: 185 },
-      { id: 3, category: "ملحقات", name: "لوحة مفاتيح Keychron Q1 Pro", desc: "لوحة ميكانيكية لاسلكية بهيكل ألمنيوم ومفاتيح قابلة للتبديل.", price: 199 },
-      { id: 4, category: "شاشات", name: "شاشة Dell UltraSharp 27 4K", desc: "دقة 4K UHD بألوان دقيقة 99% sRGB ومنفذ USB-C بقوة 90W.", price: 520 },
-      { id: 5, category: "صوتيات", name: "سماعة Sony WH-1000XM5", desc: "عزل ضوضاء احترافي مع بطارية تدوم 30 ساعة وشحن سريع.", price: 340 }
+      { id: 1, category: "حواسيب", icon: svgs.laptop, badge: "خصم 10%", rating: "★ 4.9 (128)", name: "لابتوب ASUS ROG Strix G16", desc: "معالج Intel Core i7 الجيل 14، كرت RTX 5060، شاشة FHD+ بتردد 165Hz وتبريد ثلاثي.", oldPrice: 1550, price: 1399 },
+      { id: 2, category: "تخزين", icon: svgs.ssd, badge: "الأكثر مبيعاً", rating: "★ 4.8 (94)", name: "قرص تخزين Samsung 990 PRO 2TB", desc: "سرعة قراءة فائقة 7450MB/s بواجهة NVMe PCIe 4.0 مثالي للمونتاج والألعاب.", oldPrice: 220, price: 185 },
+      { id: 3, category: "ملحقات", icon: svgs.keyboard, badge: "جديد", rating: "★ 4.9 (76)", name: "لوحة مفاتيح Keychron Q1 Pro", desc: "لوحة ميكانيكية لاسلكية بهيكل ألمنيوم CNC بالكامل وإضاءة RGB قابلة للبرمجة.", oldPrice: 230, price: 199 },
+      { id: 4, category: "شاشات", icon: svgs.monitor, badge: "4K UHD", rating: "★ 4.7 (61)", name: "شاشة Dell UltraSharp 27 4K", desc: "دقة 4K حقيقية بتغطية ألوان 99% sRGB ومنفذ USB-C يشحن اللابتوب بقوة 90W.", oldPrice: 590, price: 520 },
+      { id: 5, category: "صوتيات", icon: svgs.headset, badge: "عزل نشط", rating: "★ 4.9 (210)", name: "سماعة Sony WH-1000XM5", desc: "أقوى تقنية عزل ضوضاء محيطي مع بطارية تدوم 30 ساعة وصوت استوديو نقي.", oldPrice: 399, price: 340 }
     ];
 
-    const list = document.getElementById('product-list');
-    products.forEach(p => {
-      list.innerHTML += `
-        <div class="card">
-          <div>
-            <span class="tag">${p.category}</span>
-            <h3>${p.name}</h3>
-            <p>${p.desc}</p>
-          </div>
-          <div class="footer-card">
-            <span class="price">$${p.price}</span>
-            <button onclick="addToCart(${p.id})">+ أضف للسلة</button>
-          </div>
-        </div>`;
-    });
+    let currentCategory = 'الكل';
+
+    function renderProducts(items) {
+      const list = document.getElementById('product-list');
+      list.innerHTML = '';
+      items.forEach(p => {
+        list.innerHTML += `
+          <div class="card">
+            <div class="visual-box">
+              <span class="cat-badge">${p.category}</span>
+              <span class="discount-badge">${p.badge}</span>
+              ${p.icon}
+            </div>
+            <div class="card-body">
+              <div>
+                <div class="rating">${p.rating}</div>
+                <h3>${p.name}</h3>
+                <p>${p.desc}</p>
+              </div>
+              <div class="card-footer">
+                <div class="price-wrap">
+                  <span class="old-price">$${p.oldPrice}</span>
+                  <span class="price">$${p.price}</span>
+                </div>
+                <button class="add-btn" onclick="addToCart(${p.id})">+ أضف للسلة</button>
+              </div>
+            </div>
+          </div>`;
+      });
+    }
+
+    function filterProducts(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      searchProducts();
+    }
+
+    function searchProducts() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const filtered = products.filter(p => {
+        const matchCat = currentCategory === 'الكل' || p.category === currentCategory;
+        const matchText = p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+      renderProducts(filtered);
+    }
 
     function updateBadge() {
       const cart = JSON.parse(localStorage.getItem('cloudtech_cart') || '[]');
@@ -84,13 +348,15 @@
       let cart = JSON.parse(localStorage.getItem('cloudtech_cart') || '[]');
       const existing = cart.find(item => item.id === id);
       if (existing) existing.qty++;
-      else cart.push({ ...product, qty: 1 });
+      else cart.push({ id: product.id, name: product.name, price: product.price, category: product.category, qty: 1 });
       localStorage.setItem('cloudtech_cart', JSON.stringify(cart));
       updateBadge();
       const toast = document.getElementById('toast');
-      toast.style.display = 'block';
-      setTimeout(() => toast.style.display = 'none', 2000);
+      toast.style.display = 'flex';
+      setTimeout(() => toast.style.display = 'none', 2200);
     }
+
+    renderProducts(products);
     updateBadge();
   </script>
 </body>

@@ -4,23 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CloudTech Store | عن المتجر</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --accent: #10b981; --text: #f8fafc; --muted: #94a3b8; }
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); line-height: 1.7; }
-    nav { background: #020617; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
-    .logo { font-size: 1.4rem; font-weight: bold; color: var(--accent); text-decoration: none; }
-    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
-    .nav-links a { color: var(--text); text-decoration: none; font-weight: 500; }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-    .hero { max-width: 900px; margin: 3rem auto 2rem; padding: 0 5%; text-align: center; }
-    .hero h1 { font-size: 2.3rem; color: var(--accent); margin-bottom: 1rem; }
+    :root { --bg: #070b14; --card: rgba(30, 41, 59, 0.65); --border: rgba(148, 163, 184, 0.14); --accent: #10b981; --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; font-family: 'Cairo', 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+    body { background: radial-gradient(circle at top center, #0f292e 0%, var(--bg) 50%); color: var(--text); line-height: 1.8; }
+    nav { background: rgba(7, 11, 20, 0.85); backdrop-filter: blur(12px); padding: 1rem 6%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+    .logo { font-size: 1.5rem; font-weight: 800; background: linear-gradient(135deg, #34d399, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .nav-links a:hover, .nav-links a.active { color: #34d399; }
+    .hero { max-width: 900px; margin: 3.5rem auto 2rem; padding: 0 6%; text-align: center; }
+    .hero h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
     .hero p { color: var(--muted); font-size: 1.1rem; }
-    .features { max-width: 1100px; margin: 2rem auto; padding: 0 5%; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
-    .feat-card { background: var(--card); border: 1px solid #334155; border-radius: 14px; padding: 1.6rem; }
-    .feat-card h3 { color: var(--accent); margin-bottom: 0.6rem; }
+    .stats { max-width: 950px; margin: 2rem auto; padding: 0 6%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; text-align: center; }
+    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.3rem; }
+    .stat-box strong { display: block; font-size: 1.8rem; color: #34d399; }
+    .features { max-width: 1150px; margin: 2rem auto; padding: 0 6%; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem; }
+    .feat-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 1.8rem; }
+    .feat-card h3 { color: #34d399; margin-bottom: 0.6rem; font-size: 1.2rem; }
     .feat-card p { color: var(--muted); font-size: 0.95rem; }
-    footer { text-align: center; padding: 2rem; margin-top: 3rem; border-top: 1px solid #334155; color: var(--muted); font-size: 0.9rem; }
+    footer { text-align: center; padding: 2rem; margin-top: 3rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
   </style>
 </head>
 <body>
@@ -28,7 +32,7 @@
     <a href="products.html" class="logo">⚡ CloudTech Store</a>
     <ul class="nav-links">
       <li><a href="products.html">المنتجات</a></li>
-      <li><a href="cart.html">سلة المشتريات</a></li>
+      <li><a href="cart.html">🛒 سلة المشتريات</a></li>
       <li><a href="about.html" class="active">عن المتجر</a></li>
     </ul>
   </nav>
@@ -36,21 +40,26 @@
   <section class="hero">
     <h1>عن متجر كلاود تك (CloudTech Store)</h1>
     <p>منصة متخصصة في توفير أحدث الحواسيب الاحترافية ومعدات التطوير والحوسبة السحابية، تم بناؤها وإدارتها بالكامل باستخدام Git و GitHub.</p>
-    <p>نقدم تجربة تسوق سحابية متكاملة بأحدث التقنيات.</p>
   </section>
+
+  <div class="stats">
+    <div class="stat-box"><strong>+500</strong><span>عميل ومطور يثق بنا</span></div>
+    <div class="stat-box"><strong>100%</strong><span>منتجات أصلية بضمان</span></div>
+    <div class="stat-box"><strong>24/7</strong><span>دعم فني وهندسي</span></div>
+  </div>
 
   <section class="features">
     <div class="feat-card">
-      <h3>🛡️ ضمان معتمد 100%</h3>
-      <p>جميع الأجهزة والقطع أصلية ومشمولة بضمان الوكيل لمدة عامين كاملين ضد العيوب المصنعية.</p>
+      <h3>🛡️ ضمان معتمد لمدة عامين</h3>
+      <p>جميع الأجهزة والقطع أصلية ومشمولة بضمان الوكيل المباشر ضد أي عيوب مصنعية.</p>
     </div>
     <div class="feat-card">
-      <h3>🚀 شحن سريع وآمن</h3>
-      <p>توصيل مؤمّن لجميع الطلبات مع إمكانية تتبع الشحنة لحظة بلحظة وحتى باب منزلك.</p>
+      <h3>🚀 شحن سريع ومؤمّن</h3>
+      <p>توصيل سريع لجميع الطلبات مع تغليف احترافي وتتبع لحظي للشحنة حتى باب منزلك.</p>
     </div>
     <div class="feat-card">
-      <h3>💻 دعم فني للمطورين</h3>
-      <p>فريقنا الهندسي يساعدك في اختيار المواصفات المثالية لبيئات البرمجة، الذكاء الاصطناعي، والألعاب.</p>
+      <h3>💻 استشارات تقنية للمطورين</h3>
+      <p>نساعدك في اختيار المواصفات المثالية لبيئات البرمجة، الذكاء الاصطناعي، والحوسبة السحابية.</p>
     </div>
   </section>
 
