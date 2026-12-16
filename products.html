@@ -2,10 +2,96 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <title>متجر كلاود تك - المنتجات</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudTech Store | المنتجات</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #10b981; --accent-hover: #059669; --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    nav { background: #020617; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; position: sticky; top: 0; z-index: 100; }
+    .logo { font-size: 1.4rem; font-weight: bold; color: var(--accent); text-decoration: none; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { color: var(--text); text-decoration: none; font-weight: 500; transition: 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .badge { background: var(--accent); color: #020617; padding: 2px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: bold; margin-right: 4px; }
+    header { text-align: center; padding: 3rem 1rem 1.5rem; }
+    header h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    header p { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; padding: 2rem 5%; max-width: 1300px; margin: auto; }
+    .card { background: var(--card); border: 1px solid #334155; border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.25s, border-color 0.25s; }
+    .card:hover { transform: translateY(-5px); border-color: var(--accent); }
+    .tag { display: inline-block; background: rgba(16, 185, 129, 0.15); color: var(--accent); padding: 0.2rem 0.7rem; border-radius: 6px; font-size: 0.8rem; margin-bottom: 0.8rem; width: fit-content; }
+    .card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.2rem; }
+    .footer-card { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #334155; padding-top: 1rem; }
+    .price { font-size: 1.25rem; font-weight: bold; color: var(--accent); }
+    button { background: var(--accent); color: #020617; border: none; padding: 0.6rem 1.1rem; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+    button:hover { background: var(--accent-hover); color: #fff; }
+    #toast { position: fixed; bottom: 20px; left: 20px; background: var(--accent); color: #020617; padding: 0.8rem 1.4rem; border-radius: 8px; font-weight: bold; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+  </style>
 </head>
 <body>
-  <h1>متجر كلاود تك للإلكترونيات</h1>
-  <p>قائمة المنتجات قيد التجهيز في الإصدار الأول.</p>
+  <nav>
+    <a href="products.html" class="logo">⚡ CloudTech Store</a>
+    <ul class="nav-links">
+      <li><a href="products.html" class="active">المنتجات</a></li>
+      <li><a href="cart.html">سلة المشتريات <span id="cart-count" class="badge">0</span></a></li>
+      <li><a href="about.html">عن المتجر</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <h1>أحدث الأجهزة والعتاد التقني</h1>
+    <p>اختر من بين 5 منتجات مختارة بعناية للمطورين وصنّاع المحتوى</p>
+  </header>
+
+  <section class="grid" id="product-list"></section>
+  <div id="toast">تمت إضافة المنتج إلى السلة بنجاح!</div>
+
+  <script>
+    const products = [
+      { id: 1, category: "حواسيب محمولة", name: "لابتوب ASUS ROG Strix G16", desc: "معالج Core i7 الجيل الرابع عشر، كرت RTX 5060، شاشة 165Hz.", price: 1450 },
+      { id: 2, category: "وحدات تخزين", name: "قرص تخزين Samsung 990 PRO 2TB", desc: "سرعة قراءة تصل إلى 7450MB/s بواجهة NVMe PCIe 4.0.", price: 185 },
+      { id: 3, category: "ملحقات", name: "لوحة مفاتيح Keychron Q1 Pro", desc: "لوحة ميكانيكية لاسلكية بهيكل ألمنيوم ومفاتيح قابلة للتبديل.", price: 199 },
+      { id: 4, category: "شاشات", name: "شاشة Dell UltraSharp 27 4K", desc: "دقة 4K UHD بألوان دقيقة 99% sRGB ومنفذ USB-C بقوة 90W.", price: 520 },
+      { id: 5, category: "صوتيات", name: "سماعة Sony WH-1000XM5", desc: "عزل ضوضاء احترافي مع بطارية تدوم 30 ساعة وشحن سريع.", price: 340 }
+    ];
+
+    const list = document.getElementById('product-list');
+    products.forEach(p => {
+      list.innerHTML += `
+        <div class="card">
+          <div>
+            <span class="tag">${p.category}</span>
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+          </div>
+          <div class="footer-card">
+            <span class="price">$${p.price}</span>
+            <button onclick="addToCart(${p.id})">+ أضف للسلة</button>
+          </div>
+        </div>`;
+    });
+
+    function updateBadge() {
+      const cart = JSON.parse(localStorage.getItem('cloudtech_cart') || '[]');
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-count').textContent = totalItems;
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      let cart = JSON.parse(localStorage.getItem('cloudtech_cart') || '[]');
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.qty++;
+      else cart.push({ ...product, qty: 1 });
+      localStorage.setItem('cloudtech_cart', JSON.stringify(cart));
+      updateBadge();
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      setTimeout(() => toast.style.display = 'none', 2000);
+    }
+    updateBadge();
+  </script>
 </body>
 </html>
