@@ -2,10 +2,131 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <title>متجر كلاود تك - السلة</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudTech Store | سلة المشتريات</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #10b981; --danger: #ef4444; --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    nav { background: #020617; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+    .logo { font-size: 1.4rem; font-weight: bold; color: var(--accent); text-decoration: none; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { color: var(--text); text-decoration: none; font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .container { max-width: 1100px; margin: 2.5rem auto; padding: 0 5%; display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    .box { background: var(--card); border: 1px solid #334155; border-radius: 14px; padding: 1.5rem; }
+    h2 { margin-bottom: 1.2rem; border-bottom: 1px solid #334155; padding-bottom: 0.7rem; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #334155; }
+    .qty-controls { display: flex; align-items: center; gap: 0.6rem; }
+    .qty-btn { background: #334155; color: #fff; border: none; width: 30px; height: 30px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .del-btn { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: none; padding: 0.4rem 0.7rem; border-radius: 6px; cursor: pointer; }
+    .summary-row { display: flex; justify-content: space-between; margin: 0.8rem 0; color: var(--muted); }
+    .total-row { display: flex; justify-content: space-between; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #334155; font-size: 1.3rem; font-weight: bold; color: var(--accent); }
+    .promo { display: flex; gap: 0.5rem; margin-top: 1rem; }
+    .promo input { flex: 1; padding: 0.6rem; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; }
+    .btn-primary { width: 100%; background: var(--accent); color: #020617; border: none; padding: 0.85rem; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; margin-top: 1.2rem; }
+    .empty { text-align: center; padding: 2rem; color: var(--muted); }
+  </style>
 </head>
 <body>
-  <h1>سلة المشتريات</h1>
-  <p>السلة فارغة حالياً - الإصدار الأول.</p>
+  <nav>
+    <a href="products.html" class="logo">⚡ CloudTech Store</a>
+    <ul class="nav-links">
+      <li><a href="products.html">المنتجات</a></li>
+      <li><a href="cart.html" class="active">سلة المشتريات</a></li>
+      <li><a href="about.html">عن المتجر</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="box">
+      <h2>المنتجات المختارة في السلة</h2>
+      <div id="cart-items"></div>
+    </div>
+
+    <div class="box">
+      <h2>ملخص الطلب</h2>
+      <div class="summary-row"><span>المجموع الفرعي:</span><span id="subtotal">$0</span></div>
+      <div class="summary-row"><span>الشحن السريع:</span><span>مجاني</span></div>
+      <div class="summary-row"><span>الخصم:</span><span id="discount">$0</span></div>
+      <div class="promo">
+        <input type="text" id="promo-code" placeholder="كود خصم: CLOUD10">
+        <button class="qty-btn" style="width:auto; padding:0 12px;" onclick="applyPromo()">تطبيق</button>
+      </div>
+      <div class="total-row"><span>الإجمالي النهائي:</span><span id="total">$0</span></div>
+      <button class="btn-primary" onclick="checkout()">إتمام عملية الشراء</button>
+    </div>
+  </div>
+
+  <script>
+    let discountRate = 0;
+    function renderCart() {
+      const cart = JSON.parse(localStorage.getItem('cloudtech_cart') || '[]');
+      const container = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        container.innerHTML = '<div class="empty">السلة فارغة حالياً. <a href="products.html" style="color:#10b981;">تصفح المنتجات</a></div>';
+        updateTotals(0);
+        return;
+      }
+      container.innerHTML = '';
+      let subtotal = 0;
+      cart.forEach((item, index) => {
+        subtotal += item.price * item.qty;
+        container.innerHTML += `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong>
+              <div style="color:#10b981; font-size:0.9rem;">$${item.price} × ${item.qty}</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+              <button class="del-btn" onclick="removeItem(${index})">حذف</button>
+            </div>
+          </div>`;
+      });
+      updateTotals(subtotal);
+    }
+
+    function updateTotals(subtotal) {
+      const discount = Math.round(subtotal * discountRate);
+      document.getElementById('subtotal').textContent = `$${subtotal}`;
+      document.getElementById('discount').textContent = `-$${discount}`;
+      document.getElementById('total').textContent = `$${subtotal - discount}`;
+    }
+
+    function changeQty(index, delta) {
+      let cart = JSON.parse(localStorage.getItem('cloudtech_cart') || '[]');
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      localStorage.setItem('cloudtech_cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function removeItem(index) {
+      let cart = JSON.parse(localStorage.getItem('cloudtech_cart') || '[]');
+      cart.splice(index, 1);
+      localStorage.setItem('cloudtech_cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function applyPromo() {
+      const code = document.getElementById('promo-code').value.trim().toUpperCase();
+      if (code === 'CLOUD10') { discountRate = 0.10; renderCart(); alert('تم تفعيل خصم 10% بنجاح!'); }
+      else alert('كود الخصم غير صالح. جرب CLOUD10');
+    }
+
+    function checkout() {
+      const cart = JSON.parse(localStorage.getItem('cloudtech_cart') || '[]');
+      if (cart.length === 0) return alert('السلة فارغة!');
+      localStorage.removeItem('cloudtech_cart');
+      discountRate = 0;
+      renderCart();
+      alert('تم استلام طلبك بنجاح! شكراً لتسوقك من CloudTech Store.');
+    }
+    renderCart();
+  </script>
 </body>
 </html>
